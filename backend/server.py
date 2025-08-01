@@ -445,18 +445,24 @@ async def generate_design_system(request: DesignSystemRequest):
     """Generate a complete design system from a natural language prompt"""
     try:
         # Parse the prompt
-        base_color, style = parse_design_prompt(request.prompt)
+        base_color, style = parse_design_prompt(request.prompt, request.industry or "general")
+        
+        # Override with custom colors if provided
+        if request.customColors:
+            custom_colors = request.customColors
+        else:
+            custom_colors = None
         
         # Generate design system components
-        colors = generate_color_palette(base_color, style)
+        colors = generate_color_palette(base_color, style, custom_colors)
         typography = generate_typography_scale(style)
         spacing = generate_spacing_scale(style)
         components = generate_components(colors, typography, spacing)
         
         # Create design system
         design_system = DesignSystem(
-            name=request.name or f"Generated Design System",
-            description=f"Design system generated from: '{request.prompt}'",
+            name=request.name or f"Generated {request.industry or 'Design'} System",
+            description=f"Design system generated from: '{request.prompt}' with {style} style for {request.industry or 'general'} industry",
             colors=colors,
             typography=typography,
             spacing=spacing,
