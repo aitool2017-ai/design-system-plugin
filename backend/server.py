@@ -90,14 +90,24 @@ def hsl_to_hex(h, l, s):
     r, g, b = colorsys.hls_to_rgb(h, l, s)
     return "#{:02x}{:02x}{:02x}".format(int(r*255), int(g*255), int(b*255))
 
-def generate_color_palette(base_color, style="modern"):
+def generate_color_palette(base_color, style="modern", custom_colors=None):
     """Generate a complete color palette from a base color"""
-    h, l, s = hex_to_hsl(base_color)
+    if custom_colors:
+        # Use custom colors if provided
+        primary = custom_colors.get('primary', base_color)
+        secondary = custom_colors.get('secondary', base_color)
+        accent = custom_colors.get('accent', base_color)
+    else:
+        # Generate from base color
+        h, l, s = hex_to_hsl(base_color)
+        primary = base_color
+        secondary = hsl_to_hex((h + 0.3) % 1.0, l, s * 0.8)
+        accent = hsl_to_hex((h + 0.5) % 1.0, l * 1.1, s)
     
     palette = ColorPalette(
-        primary=base_color,
-        secondary=hsl_to_hex((h + 0.3) % 1.0, l, s * 0.8),
-        accent=hsl_to_hex((h + 0.5) % 1.0, l * 1.1, s),
+        primary=primary,
+        secondary=secondary,
+        accent=accent,
         neutral=[
             "#ffffff",
             "#f8fafc",
