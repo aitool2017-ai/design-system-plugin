@@ -371,9 +371,19 @@ def generate_components(colors: ColorPalette, typography: TypographyScale, spaci
     
     return components
 
-def parse_design_prompt(prompt: str):
+def parse_design_prompt(prompt: str, industry="general"):
     """Parse natural language prompt to extract design preferences"""
     prompt = prompt.lower()
+    
+    # Enhanced color keywords based on industry
+    industry_colors = {
+        'tech': '#3b82f6',
+        'healthcare': '#10b981', 
+        'finance': '#1e40af',
+        'ecommerce': '#ec4899',
+        'education': '#f59e0b',
+        'creative': '#8b5cf6'
+    }
     
     # Extract colors mentioned
     color_keywords = {
@@ -387,7 +397,12 @@ def parse_design_prompt(prompt: str):
         'teal': '#14b8a6',
         'indigo': '#6366f1',
         'gray': '#6b7280',
-        'black': '#000000'
+        'black': '#000000',
+        'navy': '#1e40af',
+        'emerald': '#059669',
+        'cyan': '#06b6d4',
+        'rose': '#f43f5e',
+        'violet': '#7c3aed'
     }
     
     # Extract style preferences
@@ -398,11 +413,14 @@ def parse_design_prompt(prompt: str):
         'professional': 'professional',
         'playful': 'vibrant',
         'corporate': 'professional',
-        'startup': 'modern'
+        'startup': 'modern',
+        'clean': 'minimal',
+        'bold': 'vibrant',
+        'elegant': 'professional'
     }
     
     # Find colors in prompt
-    base_color = '#3b82f6'  # default blue
+    base_color = industry_colors.get(industry, '#3b82f6')  # default based on industry
     for color, hex_val in color_keywords.items():
         if color in prompt:
             base_color = hex_val
