@@ -262,10 +262,10 @@ const DesignSystemGenerator = () => {
         name: comp.name,
         category: comp.category,
         description: comp.description,
-        variants: comp.variants.map(var => ({
-          name: var.name,
-          props: var.props,
-          css: var.css
+        variants: comp.variants.map(variant => ({
+          name: variant.name,
+          props: variant.props,
+          css: variant.css
         }))
       }))
     };
