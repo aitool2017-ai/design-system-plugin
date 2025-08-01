@@ -74,6 +74,8 @@ class DesignSystemRequest(BaseModel):
     prompt: str
     name: Optional[str] = None
     style: Optional[str] = "modern"  # modern, minimal, vibrant, professional
+    customColors: Optional[Dict[str, str]] = None
+    industry: Optional[str] = "general"
 
 # Color generation utilities
 def hex_to_hsl(hex_color):
