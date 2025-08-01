@@ -319,7 +319,7 @@ def generate_components(colors: ColorPalette, typography: TypographyScale, spaci
                 width: 100%;
                 transition: all 0.2s;
             """,
-            preview=f"<input type='text' placeholder='Error state...' style='padding: 12px; border-radius: 6px; border: 1px solid {colors.semantic["error"]}; width: 200px; font-size: 16px;'>"
+            preview=f"<input type='text' placeholder='Error state...' style='padding: 12px; border-radius: 6px; border: 1px solid {colors.semantic['error']}; width: 200px; font-size: 16px;'>"
         )
     ]
     
