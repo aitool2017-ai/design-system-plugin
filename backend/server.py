@@ -90,12 +90,12 @@ def hsl_to_hex(h, l, s):
 
 def generate_color_palette(base_color, style="modern"):
     """Generate a complete color palette from a base color"""
-    h, s, l = hex_to_hsl(base_color)
+    h, l, s = hex_to_hsl(base_color)
     
     palette = ColorPalette(
         primary=base_color,
-        secondary=hsl_to_hex((h + 0.3) % 1.0, s * 0.8, l),
-        accent=hsl_to_hex((h + 0.5) % 1.0, s, l * 1.1),
+        secondary=hsl_to_hex((h + 0.3) % 1.0, l, s * 0.8),
+        accent=hsl_to_hex((h + 0.5) % 1.0, l * 1.1, s),
         neutral=[
             "#ffffff",
             "#f8fafc",
