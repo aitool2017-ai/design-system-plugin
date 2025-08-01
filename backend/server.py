@@ -81,10 +81,10 @@ def hex_to_hsl(hex_color):
     hex_color = hex_color.lstrip('#')
     r, g, b = tuple(int(hex_color[i:i+2], 16) for i in (0, 2, 4))
     r, g, b = r/255.0, g/255.0, b/255.0
-    return colorsys.rgb_to_hsl(r, g, b)
+    return colorsys.rgb_to_hls(r, g, b)
 
-def hsl_to_hex(h, s, l):
-    """Convert HSL to hex color"""
+def hsl_to_hex(h, l, s):
+    """Convert HLS to hex color"""
     r, g, b = colorsys.hls_to_rgb(h, l, s)
     return "#{:02x}{:02x}{:02x}".format(int(r*255), int(g*255), int(b*255))
 
